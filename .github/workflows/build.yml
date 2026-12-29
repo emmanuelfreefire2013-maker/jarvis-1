@@ -32,10 +32,11 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-36
-            build-tools;36.0.0
+          packages: platform-tools
+
+      - name: Instalar componentes Android 36
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Comprobar estructura del proyecto
         run: |
@@ -50,10 +51,12 @@ jobs:
       - name: Verificar APK
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
+
           if [ ! -f "$APK" ]; then
             echo "ERROR: No se encontró el archivo APK."
             exit 1
           fi
+
           echo "APK generada correctamente:"
           ls -lh "$APK"
 
@@ -63,4 +66,4 @@ jobs:
           name: Jarvis-1-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 30/*.apk
+          retention-days: 30
